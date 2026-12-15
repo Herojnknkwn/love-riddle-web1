@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ပင်လယ်ပြင်မှ အလွမ်းပြေ စာလွှာများ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="stars" id="stars"></div>
+
+    <!-- Top Controls -->
+    <div class="top-bar">
+        <div class="progress-badge" id="progressBadge">ပဟေဠိ: 0 / 100 | စာလွှာ: 1 / 16</div>
+        <div class="action-btns">
+            <button class="icon-btn" id="soundBtn" title="ပင်လယ်လှိုင်းသံ">🔇</button>
+            <button class="icon-btn" id="editBtn" title="စာသားပြင်မည်">✏️ ပြင်မည်</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="ship-icon">🚢🌊</div>
+            <h1 id="mainTitle">ချစ်ရသူလေး အတွက် အလွမ်းပြေ</h1>
+            <p id="subTitle">ကိုယ် ပင်လယ်ပြင်ထဲ ရောက်နေတဲ့အခါ မင်းလေး အလွမ်းပြေစေဖို့ ပဟေဠိ ၁၀၀ နဲ့ စာလွှာ ၁၆ စောင် ထားခဲ့ပေးတယ်နော် ❤️</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('riddles')">🧩 ပဟေဠိ (၁၀၀)</button>
+            <button class="tab-btn" onclick="switchTab('letters')">💌 စာလွှာ (၁၆)</button>
+        </div>
+
+        <!-- TAB 1: RIDDLES -->
+        <section id="riddlesSection" class="section active">
+            <!-- Chapter Filter (1-10, 11-20, etc.) -->
+            <div class="chapters" id="chapterList"></div>
+
+            <!-- Riddle Grid -->
+            <div class="riddle-grid" id="riddleGrid"></div>
+
+            <!-- Active Riddle Box -->
+            <div class="riddle-card" id="riddleCard">
+                <div class="riddle-header">
+                    <span class="riddle-num" id="riddleNum">ပဟေဠိ #1</span>
+                    <button class="hint-btn" onclick="toggleHint()">💡 အရိပ်အမြွက်</button>
+                </div>
+                <p class="riddle-question" id="riddleQuestion"></p>
+                <p class="riddle-hint" id="riddleHint" style="display: none;"></p>
+
+                <div class="options" id="riddleOptions"></div>
+                <div class="riddle-feedback" id="riddleFeedback"></div>
+
+                <div class="riddle-nav">
+                    <button class="nav-btn" onclick="prevRiddle()">⬅️ ရှေ့တစ်ခု</button>
+                    <button class="nav-btn" onclick="nextRiddle()">နောက်တစ်ခု ➡️</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LETTERS -->
+        <section id="lettersSection" class="section">
+            <p class="letters-info">ပဟေဠိလေးတွေ ဖြေရင်း စာအိတ်လေးတွေ တစ်စောင်ပြီးတစ်စောင် ပွင့်လာပါမယ် 💖</p>
+            <div class="letters-grid" id="lettersGrid"></div>
+        </section>
+    </div>
+
+    <!-- Modal for Reading Letter -->
+    <div class="modal" id="letterModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('letterModal')">&times;</span>
+            <div class="letter-envelope-icon">💌</div>
+            <h2 id="modalLetterTitle"></h2>
+            <div class="letter-body" id="modalLetterBody"></div>
+            <div class="letter-sign" id="modalLetterSign"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Editing Custom Messages -->
+    <div class="modal" id="editModal">
+        <div class="modal-content edit-modal-content">
+            <span class="close-btn" onclick="closeModal('editModal')">&times;</span>
+            <h2>✏️ စာသားများ စိတ်ကြိုက်ပြင်ဆင်ရန်</h2>
+            <p class="edit-note">ပြင်ဆင်ပြီးပါက အောက်ဆုံးတွင် သိမ်းဆည်းပါ။</p>
+            
+            <label>ခေါင်းစဉ်:</label>
+            <input type="text" id="editTitleInput">
+
+            <label>အမှာစကား:</label>
+            <textarea id="editSubInput" rows="2"></textarea>
+
+            <label>စာလွှာ အောက်ခြေ လက်မှတ် (ဥပမာ - မင်းကို အမြဲချစ်တဲ့ ကိုကို):</label>
+            <input type="text" id="editSignInput">
+
+            <div id="editLettersContainer"></div>
+
+            <div class="edit-actions">
+                <button class="save-btn" onclick="saveCustomData()">💾 သိမ်းဆည်းမည်</button>
+                <button class="unlock-btn" onclick="unlockAllPreview()">🔓 စာလွှာ ၁၆ စောင်လုံး စမ်းဖွင့်ကြည့်မည်</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+  </html>
